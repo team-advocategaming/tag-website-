@@ -112,7 +112,10 @@ const SITE={
  formEndpoint:"",     // e.g. your Formspree form URL
  checkoutApi:"",      // your server: receives the cart, returns {url} of a gateway payment page
  trackingApi:"",      // your server: ?id=ORDER returns {status}
- players:[1,2,3,4].map(n=>({photo:"",name:"Player name "+n,ign:"In-game name",game:"Game",role:"Role",stats:"Matches: TBA, K/D: TBA, Wins: TBA",instagram:"",youtube:""})),
+ players:[
+  {photo:"player1.jpg",name:"AWARA",ign:"AWARA",game:"Free fire",role:"Rusher",stats:"Matches: 8, K/D: 7.5, Wins: 5",instagram:"https://www.instagram.com/ig.tagawara?lqvp=MWJ1M3Z6empienFjbA==",youtube:"https://www.youtube.com/@awara18no"},
+  {photo:"player2.jpg",name:"IRFAN",ign:"IRFAN",game:"Free fire",role:"Nedar",stats:"Matches: 8, K/D: 7.1, Wins: 5",instagram:"",youtube:""}
+ ],
  results:[],          // {date,event,result,placement}
  trophies:[],         // {image,title}
  products:[["Jersey","Jerseys"],["Hoodie","Hoodies"],["T-Shirt","T-Shirts"],["Cap","Caps"],["Wristband","Accessories"]]
@@ -120,7 +123,7 @@ const SITE={
 };
 document.querySelector("[data-logo]").src=document.querySelector("#herologo").src;
 const $=s=>document.querySelector(s), money=n=>n==null?"Price to be announced":"₹"+n.toLocaleString("en-IN");
-const pic=(src,alt)=>`<div class="ph">${src?`<img src="${src}" alt="${alt}" loading="lazy">`:"Photo coming soon"}</div>`;
+const pic=(src,alt)=>`<div class="ph">${src?`<img src="${src}" alt="${alt}" loading="lazy" onerror="this.parentNode.textContent='Photo coming soon'">`:"Photo coming soon"}</div>`;
 document.querySelectorAll("[data-ig]").forEach(a=>a.href=SITE.instagram);
 document.querySelectorAll("[data-yt]").forEach(a=>a.href=SITE.youtube);
 $("#songlink").href="https://www.youtube.com/results?search_query=AWARA+KA+DANKA+Team+Advocate+Gaming";
@@ -166,4 +169,3 @@ shop("All");draw();
 </script>
 </body>
 </html>
-photo:"player"+n+".jpg"
